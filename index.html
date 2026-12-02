@@ -54,6 +54,7 @@
           <a href="#data">Data</a>
           <a href="#evaluation">Evaluation</a>
           <a href="#participate">Participation</a>
+          <a href="#contact">Contact</a>
           <a
             class="nav-external"
             href="https://opencas.dkfz.de/endovis/"
@@ -66,44 +67,46 @@
 
     <main id="main">
       <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> MICCAI 2027 · EndoVis</p>
-          <h1 id="hero-title">Read the anatomy.<br>Follow the operation.</h1>
-          <p class="hero-lede">
-            A proposed challenge in surgical scene understanding, focused on
-            lymph-node Station 8a dissection during laparoscopic gastrectomy.
-          </p>
-          <p class="hero-detail">
-            GastroVis brings fine-grained semantic masks and surgical workflow
-            recognition together on Gastro28 procedures.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="#tracks">Explore the tracks <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#participate">See current status <span aria-hidden="true">↗</span></a>
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> MICCAI 2027 · EndoVis</p>
+            <h1 id="hero-title">Read the anatomy.<br>Follow the operation.</h1>
+            <p class="hero-lede">
+              A proposed challenge in surgical scene understanding, focused on
+              lymph-node Station 8a dissection during laparoscopic gastrectomy.
+            </p>
+            <p class="hero-detail">
+              GastroVis brings fine-grained semantic masks and surgical workflow
+              recognition together on Gastro28 procedures.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-dark" href="#tracks">Explore the tracks <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="#participate">See current status <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-caveat">
+              Challenge design, dataset counts, and participation rules remain under review.
+            </p>
           </div>
-          <p class="hero-caveat">
-            Challenge design, dataset counts, and participation rules remain under review.
-          </p>
-        </div>
 
-        <figure class="anatomy-figure">
-          <div class="figure-topline">
-            <span>Station 8a / semantic annotation</span>
-            <span class="figure-live"><i aria-hidden="true"></i> Example frame</span>
-          </div>
-          <div class="diagram image-diagram">
-            <img
-              src="imgs/annotated_frame.png"
-              alt="Laparoscopic frame with semantic overlays labeling organs, tissue, vessels, and surgical instruments."
-              width="960"
-              height="540"
-            >
-          </div>
-          <figcaption>
-            <span>Fine-grained labels on a Gastro28 frame</span>
-            <span>Example annotation</span>
-          </figcaption>
-        </figure>
+          <figure class="anatomy-figure">
+            <div class="figure-topline">
+              <span>Station 8a / semantic annotation</span>
+              <span class="figure-live"><i aria-hidden="true"></i> Example frame</span>
+            </div>
+            <div class="diagram image-diagram">
+              <img
+                src="imgs/annotated_frame.png"
+                alt="Laparoscopic frame with semantic overlays labeling organs, tissue, vessels, and surgical instruments."
+                width="960"
+                height="540"
+              >
+            </div>
+            <figcaption>
+              <span>Fine-grained labels on a Gastro28 frame</span>
+              <span>Example annotation</span>
+            </figcaption>
+          </figure>
+        </div>
 
         <div class="dataset-summary" aria-label="Gastro28 dataset overview">
           <div class="summary-title">
@@ -233,8 +236,8 @@
 
       <section class="intro-band" id="challenge" aria-labelledby="challenge-title">
         <div class="section-wrap intro-grid">
-          <p class="section-index">The challenge</p>
-          <div>
+          <div class="intro-main">
+            <p class="section-index">The challenge</p>
             <h2 id="challenge-title">One procedure.<br>Two levels of understanding.</h2>
             <p class="intro-copy">
               Surgical video models must recognize both <strong>what is in view</strong>
@@ -344,22 +347,40 @@
           </div>
           <div class="participation-grid">
             <div class="timeline">
-              <h3>Dates in the current proposal</h3>
+              <h3>Proposed participant timeline</h3>
               <ol class="timeline-list">
                 <li>
-                  <time datetime="2026-12-04">04 Dec 2026</time>
-                  <span>Letter of Intent due</span>
+                  <time>01 Mar–15 Aug 2027</time>
+                  <span>Team registration period</span>
                 </li>
                 <li>
-                  <time datetime="2027-01-08">08 Jan 2027</time>
-                  <span>Full proposal due</span>
+                  <time datetime="2027-03-15">15 Mar 2027</time>
+                  <span>Planned training-data release</span>
+                </li>
+                <li class="timeline-stage">
+                  <time datetime="2027-06-01">01 Jun 2027</time>
+                  <span>
+                    Pre-evaluation opens
+                    <small>Up to 10 submissions on a hidden subset (~25% of the test set) for pipeline checks and initial feedback.</small>
+                  </span>
+                </li>
+                <li class="timeline-stage">
+                  <time datetime="2027-08-01">01 Aug 2027</time>
+                  <span>
+                    Final testing opens
+                    <small>Up to 3 submissions on the full hidden test set, including pre-evaluation cases; the highest score counts.</small>
+                  </span>
                 </li>
                 <li>
-                  <time>27 Sep or 01 Oct 2027</time>
-                  <span>Proposed satellite event · date and venue to confirm</span>
+                  <time datetime="2027-08-31">31 Aug 2027</time>
+                  <span>Both submission phases close</span>
+                </li>
+                <li>
+                  <time>EndoVis 2027</time>
+                  <span>Results announced; joint paper to follow</span>
                 </li>
               </ol>
-              <p class="timeline-note">Proposal-material dates; check current MICCAI and EndoVis instructions before relying on them.</p>
+              <p class="timeline-note">Dates and submission limits are proposed in the application and remain subject to confirmation. Test data stay hidden during both phases.</p>
             </div>
             <div class="participant-guide">
               <h3>What is still to come</h3>
@@ -367,7 +388,7 @@
                 <li><span>01</span> Official challenge acceptance and requirements</li>
                 <li><span>02</span> Registration, eligibility, and team agreements</li>
                 <li><span>03</span> Data-use terms and access instructions</li>
-                <li><span>04</span> Submission platform, evaluation, and leaderboard</li>
+                <li><span>04</span> Docker submission setup (Synapse proposed), evaluation, and leaderboard details</li>
               </ul>
               <p>When confirmed, the approved challenge platform will be the source of truth for operational instructions.</p>
             </div>
@@ -404,13 +425,13 @@
             </div>
             <span class="resource-lock" aria-label="Not available yet">···</span>
           </div>
-          <div class="resource-row resource-row-muted">
+          <div class="resource-row">
             <div>
-              <span class="resource-kind">In preparation</span>
-              <h3>Contact & organizer details</h3>
-              <p>Organizer contacts will be published with the confirmed challenge information.</p>
+              <span class="resource-kind">Contact</span>
+              <h3>Organizer contacts</h3>
+              <p>Email the team or view the address in Shatin.</p>
             </div>
-            <span class="resource-lock" aria-label="Not available yet">···</span>
+            <a href="#contact" aria-label="View contact information">↗</a>
           </div>
         </div>
       </section>
@@ -428,7 +449,11 @@
             </details>
             <details>
               <summary>Where will teams register and submit?</summary>
-              <p>The platform has not been selected. Grand Challenge and Synapse are under consideration; no registration or submission link is available yet.</p>
+              <p>The application proposes Docker-container submissions via Synapse, accompanied by a short methodology report. Final platform setup and registration instructions are not yet confirmed.</p>
+            </details>
+            <details>
+              <summary>What training data may teams use?</summary>
+              <p>The application proposes allowing challenge-provided and publicly available data, including open pretrained networks. Private/non-public data, additional private annotations, and models pretrained on them would not be permitted; teams would disclose pretraining data and usage. Final policy is pending confirmation.</p>
             </details>
             <details>
               <summary>Can I access Gastro28 data now?</summary>
@@ -439,6 +464,46 @@
               <p>No. Counts differ across source materials, and the final task protocol, splits, metrics, and ranking are still to be decided.</p>
             </details>
           </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-wrap contact-grid">
+          <div class="contact-copy">
+            <p class="section-index">Get in touch</p>
+            <h2 id="contact-title">Contact us.</h2>
+            <p class="contact-lede">For questions about the proposed GastroVis subchallenge, contact the organizing team.</p>
+
+            <div class="contact-people" aria-label="Challenge contacts">
+              <div class="contact-person">
+                <h3>Zheng Li</h3>
+                <a href="mailto:lizheng@cuhk.edu.hk">lizheng@cuhk.edu.hk</a>
+              </div>
+              <div class="contact-person">
+                <h3>Qixiang Ma</h3>
+                <a href="mailto:qixiangma@cuhk.edu.hk">qixiangma@cuhk.edu.hk</a>
+              </div>
+            </div>
+
+            <address class="contact-address">
+              <span class="contact-address-label">Address</span>
+              <p>Rm. 94007, Lui Che Woo Clinical Sciences Building, Prince of Wales Hospital, the Chinese University of Hong Kong, Shatin, N.T., Hong Kong.</p>
+            </address>
+          </div>
+
+          <figure class="contact-map">
+            <iframe
+              title="Google Map showing Prince of Wales Hospital Li Ka Shing Specialist Clinics North Wing in Sha Tin, Hong Kong"
+              src="https://www.google.com/maps?q=Prince+of+Wales+Hospital+Li+Ka+Shing+Specialist+Clinics+North+Wing,+Ngan+Shing+St,+Sha+Tin,+New+Territories,+Hong+Kong&amp;z=18&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <figcaption>
+              <span>Prince of Wales Hospital · Shatin, Hong Kong</span>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Prince+of+Wales+Hospital+Li+Ka+Shing+Specialist+Clinics+North+Wing,+Ngan+Shing+St,+Sha+Tin,+New+Territories,+Hong+Kong" target="_blank" rel="noreferrer">Open in Google Maps ↗</a>
+            </figcaption>
+          </figure>
         </div>
       </section>
     </main>
