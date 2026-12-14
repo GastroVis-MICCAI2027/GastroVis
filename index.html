@@ -25,7 +25,7 @@
       <span class="status-dot" aria-hidden="true"></span>
       Proposed MICCAI 2027 EndoVis subchallenge
       <span class="ribbon-divider" aria-hidden="true"></span>
-      Acceptance and participation details are not yet confirmed
+      Acceptance is pending; the application sets out proposed rules and dates
     </div>
 
     <header class="site-header">
@@ -84,7 +84,8 @@
               <a class="text-link" href="#participate">See current status <span aria-hidden="true">↗</span></a>
             </div>
             <p class="hero-caveat">
-              Challenge design, dataset counts, and participation rules remain under review.
+              The application specifies working dataset figures and a proposed protocol;
+              official acceptance and the release-ready data manifest remain pending.
             </p>
           </div>
 
@@ -111,7 +112,7 @@
         <div class="dataset-summary" aria-label="GastroVis challenge data overview">
           <div class="summary-title">
             <p class="section-index">Data behind GastroVis</p>
-            <p>Current working figures <span>· subject to reconciliation</span></p>
+            <p>Application figures <span>· final manifest pending</span></p>
           </div>
           <div class="summary-stats">
             <div class="summary-stat">
@@ -136,10 +137,10 @@
             </div>
           </div>
           <p class="summary-note">
-            The current application specifies 28 patients, about 8,000 annotated keyframes,
-            and 27 foreground labels plus background. It proposes an 18/4/6 patient-level
-            train/validation/test split. The dataset covers 22.8 hours of Station 8a footage
-            within 173.5 hours of source video; figures remain subject to the final manifest.
+            The submitted application describes 28 patients (18 training, 4 validation,
+            6 test), about 8,000 mask-annotated keyframes, and 27 foreground classes plus
+            background. It reports 22.8 hours focused on Station 8a within 173.5 hours of
+            recorded footage. Patient assignments and the release-ready manifest are pending.
           </p>
         </div>
       </section>
@@ -195,7 +196,7 @@
                 <span title="Common hepatic dissection">CH</span>
                 <span title="Coronary vein division">CV</span>
               </div>
-              <p class="phase-caption">Seven current phase labels · final protocol pending</p>
+              <p class="phase-caption">Seven phase labels in the application · official protocol pending</p>
               <details class="phase-details">
                 <summary>View the seven phase labels</summary>
                 <ol>
@@ -228,7 +229,7 @@
                 <span class="joint-equals">+</span>
                 <span class="joint-output">JOINT</span>
               </div>
-              <p class="phase-caption">The application proposes equal weighting of the segmentation and workflow scores; confirmation is pending.</p>
+              <p class="phase-caption">Proposed joint score: equal weight for segmentation and workflow from the same run.</p>
             </div>
           </article>
         </div>
@@ -248,7 +249,7 @@
           </div>
           <aside class="intro-note">
             <span class="note-mark" aria-hidden="true">↗</span>
-            <p>Task definitions and challenge rules are proposals, not yet final participant instructions.</p>
+            <p>The submitted application defines proposed tasks and rules; official participant instructions depend on challenge acceptance.</p>
           </aside>
         </div>
       </section>
@@ -259,15 +260,35 @@
             <p class="section-index">Dataset & annotations</p>
             <h2 id="data-title">A closer look at Station 8a.</h2>
             <p>
-              The data behind GastroVis center on laparoscopic gastrectomy, pairing pixel-level
-              labels—including named vessels—with phase annotations from the same
-              procedures. The current materials also describe surgeon-written
-              context for sampled clips.
+              The proposed cohort comprises 28 patients undergoing total or distal gastrectomy
+              for gastric cancer with Station 8a lymph-node dissection. De-identified cases
+              were recorded at Prince of Wales Hospital from 2021–2025. A surgeon selected
+              22.8 hours of Station 8a footage from 173.5 hours of laparoscopic video.
+            </p>
+            <p>
+              Videos were sampled at 1 frame per second, then optical flow was used to retain
+              about 10% of sampled frames. The selected RGB keyframes are 1920 × 1080 JPEGs.
+              Segmentation masks are indexed-color PNGs, with pixel value 0 reserved for
+              background.
+              The proposed 27 foreground classes comprise 13 instrument types, 4 organs,
+              2 tissue types, 7 vessel types, and one pooled-blood alarm region.
+            </p>
+            <p>
+              For each patient, 25 selected keyframes have descriptions of the surrounding
+              60-second clip (about 700 descriptions total). Fields are Action, Intent,
+              Tissue state, and Visibility; teams may use them as optional training
+              supervision. The same time-ordered keyframes carry phase labels.
+            </p>
+            <p>
+              Videos were recorded with Olympus OTV-S400 (3840 × 2160, 30i) and OTV-S190
+              (1920 × 1080, 50i) systems. The application describes one acquisition center;
+              generalization to other sites and devices is not established.
             </p>
             <p class="data-caveat">
-              The current application proposes 28 patients split into 18 training, 4
-              validation, and 6 final-test cases. Patient assignments, a release-ready
-              manifest, and access conditions have not yet been confirmed.
+              The application specifies an 18/4/6 patient-level split, with all three
+              splits annotated. Patient-level assignments and participant download
+              instructions are not provided; the release-ready manifest and access
+              process remain pending.
             </p>
             <a class="text-link text-link-dark" href="#participate">Data access details are forthcoming <span aria-hidden="true">↘</span></a>
           </div>
@@ -278,7 +299,7 @@
             </div>
             <div class="ledger-row">
               <span class="ledger-icon" aria-hidden="true">◉</span>
-              <div><strong>27 foreground classes</strong><small>Plus background · current class map</small></div>
+              <div><strong>27 foreground classes</strong><small>13 instruments · 4 organs · 2 tissues · 7 vessels · 1 pooled-blood region</small></div>
               <span class="ledger-status">Review</span>
             </div>
             <div class="ledger-row">
@@ -288,7 +309,7 @@
             </div>
             <div class="ledger-row">
               <span class="ledger-icon" aria-hidden="true">▤</span>
-              <div><strong>About 700 descriptions</strong><small>Optional clip-level supervision in proposal</small></div>
+              <div><strong>About 700 descriptions</strong><small>25 per patient · 60-second context · optional training supervision</small></div>
               <span class="ledger-status">Proposed</span>
             </div>
             <div class="ledger-footer">
@@ -306,31 +327,31 @@
             <h2 id="evaluation-title">Designed for a fair comparison.</h2>
           </div>
           <p>
-            The application now specifies a proposed input and scoring protocol. The
-            official task rules, implementation details, and test conditions still
-            require confirmation before submissions open.
+            The submitted application specifies proposed metrics, aggregation, and
+            submission limits. Official acceptance, platform configuration, and the
+            release-ready test manifest remain pending.
           </p>
         </div>
         <div class="evaluation-grid">
           <article class="evaluation-item">
             <span class="evaluation-symbol" aria-hidden="true">◫</span>
             <h3>Task metrics</h3>
-            <p>The application proposes equal weighting of Dice and boundary accuracy for segmentation, macro-F1 and segmental Edit for workflow, and the two task scores for the joint track. Final scoring rules await confirmation.</p>
+            <p>Proposed: segmentation averages Dice and 1 − normalized HD95; workflow averages macro-F1 and normalized segmental Edit; the joint score equally weights both task scores. Scores are on a 0–100 scale, higher is better.</p>
           </article>
           <article class="evaluation-item">
             <span class="evaluation-symbol" aria-hidden="true">⌁</span>
             <h3>Data splits</h3>
-            <p>The proposed patient-level split is 18 training, 4 validation, and 6 final-test cases. The benchmark cross-validation is separate; validation and test patients do not overlap.</p>
+            <p>Proposed split: 18 training, 4 hidden validation, and 6 hidden test patients. All splits are annotated; validation and test patients are disjoint. Benchmark cross-validation is separate.</p>
           </article>
           <article class="evaluation-item">
             <span class="evaluation-symbol" aria-hidden="true">◎</span>
             <h3>Reproducibility</h3>
-            <p>Docker submissions through Grand Challenge are proposed, with up to 10 valid pre-evaluation and 3 final submissions per track. The final inference contract and platform setup await confirmation.</p>
+            <p>The application names Grand Challenge and proposes Docker submissions: up to 10 valid pre-evaluation and 3 final runs per track. Platform configuration and participant instructions remain pending.</p>
           </article>
         </div>
         <div class="benchmark-note">
           <span class="benchmark-marker" aria-hidden="true"></span>
-          <p><strong>Benchmark context, not challenge results.</strong> The application reports baseline experiments using five-fold patient-level cross-validation across 28 cases, with four folds for training and one for model selection/reporting. These results are separate from the proposed six-patient hidden-test evaluation. Some segmentation baselines use boxes derived from reference annotations; challenge submissions may not use manually supplied prompts.</p>
+          <p><strong>Benchmark context, not challenge results.</strong> The application reports five-fold patient-level cross-validation across 28 cases. Segmentation baselines include SegFormer, YOLO26x, CFFM, MedSAM2, SAM 2, and SAM 3; the prompt-based SAM-family experiments use reference-derived boxes. Workflow baselines use frozen PeskaVLP features with MS-TCN++ and Trans-SVNet. This differs from the proposed six-patient hidden-test evaluation; challenge submissions may not use manually supplied prompts.</p>
         </div>
       </section>
 
@@ -343,7 +364,7 @@
             </div>
             <div class="participation-status">
               <span class="status-ring" aria-hidden="true"></span>
-              <p><strong>Registration is not open.</strong><br>The official platform and data-access process are not yet confirmed.</p>
+              <p><strong>Registration is not open.</strong><br>The application names Grand Challenge, but operational setup and data-access instructions are pending.</p>
             </div>
           </div>
           <div class="participation-grid">
@@ -378,18 +399,18 @@
                 </li>
                 <li>
                   <time>EndoVis 2027</time>
-                  <span>Results announced; joint paper to follow</span>
+                  <span>Results announced; joint paper to follow · MICCAI in Auckland, New Zealand</span>
                 </li>
               </ol>
-              <p class="timeline-note">The application proposes 18/4/6 distinct patient splits. Registration pauses from 16 Aug until EndoVis under its open-call plan; only submissions confirmed by 31 Aug count toward the joint paper. Dates and rules remain provisional; validation and test data stay hidden.</p>
+              <p class="timeline-note">The application proposes 18/4/6 distinct patient splits. Registration pauses from 16 Aug until EndoVis under its open-call plan; only methods submitted and confirmed by 31 Aug are eligible for the joint paper. Dates and rules remain provisional; validation and test data stay hidden.</p>
             </div>
             <div class="participant-guide">
               <h3>What is still to come</h3>
               <ul>
                 <li><span>01</span> Official challenge acceptance and requirements</li>
                 <li><span>02</span> Registration, eligibility, and team agreements</li>
-                <li><span>03</span> Proposed CC BY-NC-SA data-use terms and access instructions</li>
-                <li><span>04</span> Docker submission setup (Grand Challenge proposed), evaluation, and leaderboard details</li>
+                <li><span>03</span> CC BY-NC-SA data-use terms, final manifest, and access instructions</li>
+                <li><span>04</span> Grand Challenge Docker setup, methodology-report template, and leaderboard details</li>
               </ul>
               <p>When confirmed, the approved challenge platform will be the source of truth for operational instructions.</p>
             </div>
@@ -422,7 +443,7 @@
             <div>
               <span class="resource-kind">In preparation</span>
               <h3>Baselines, papers & starter code</h3>
-              <p>Links will be added when materials and release terms are approved.</p>
+              <p>The application plans GitHub release of evaluation code and container build files; participant code is also proposed for an organizer-maintained GitHub repository. Links will follow when available.</p>
             </div>
             <span class="resource-lock" aria-label="Not available yet">···</span>
           </div>
@@ -450,19 +471,51 @@
             </details>
             <details>
               <summary>Where will teams register and submit?</summary>
-              <p>The application proposes Docker-container submissions through Grand Challenge, accompanied by a short methodology report. Final platform setup and registration instructions are not yet confirmed.</p>
+              <p>The application names Grand Challenge and proposes Docker-container submissions with a methodology report. Reports should cover training hyperparameters, random seeds, pretraining strategies, and data augmentation. The operational platform setup, registration steps, and report template are still pending.</p>
             </details>
             <details>
               <summary>What training data may teams use?</summary>
-              <p>The application proposes allowing challenge-provided and publicly available data, including open pretrained networks, if they are public by challenge launch. Private/non-public data, additional private annotations, and models pretrained on them would not be permitted. Teams would disclose pretraining datasets and how they were used. Training-data curation is allowed, but evaluation must run automatically without manually supplied prompts; a pipeline may generate prompts from the input. Final policy is pending confirmation.</p>
+              <p>The application specifies a proposed policy allowing challenge data and additional data or pretrained weights that are public by challenge launch. Private data, private annotations, and models pretrained on private data are not allowed. Teams must disclose dataset names, quantities, and how each was used. Training-data curation is allowed; evaluation must run automatically, with no manually supplied prompts (the pipeline may generate prompts from input). The policy awaits official approval.</p>
+            </details>
+            <details>
+              <summary>How are challenge scores calculated and ranked?</summary>
+              <p>For segmentation, each frame averages 0.5 × Dice + 0.5 × (1 − nHD95) over foreground classes present in either the reference or prediction; nHD95 is HD95 divided by the evaluation-image diagonal. A class present in only one mask receives Dice 0 and nHD95 1; an all-background reference and prediction score 1. Scores average classes within frames, frames within each patient, then equally across the six test patients. Workflow score is 0.5 × macro-F1 across the seven phases, pooled over all supplied test keyframes, + 0.5 × mean patient Edit/100; Edit compares chronological phase sequences after collapsing consecutive identical labels. The joint score equally weights the segmentation and workflow scores from the same run. The application proposes using each team’s highest score from up to three valid runs per track, rounding the final 0–100 score to one decimal place; ties share a rank. Higher scores are better.</p>
+            </details>
+            <details>
+              <summary>What happens if a submission is incomplete or invalid?</summary>
+              <p>A missing mask on a required keyframe receives frame score 0; a case with no masks invalidates the segmentation run. Missing phase output invalidates workflow, and joint submissions must include both outputs. Malformed output or runtime above 60 seconds for any frame invalidates a run. Invalid runs are excluded and do not count toward the submission limit. These are application-proposed rules pending official instructions.</p>
+            </details>
+            <details>
+              <summary>How will uncertainty and performance differences be analyzed?</summary>
+              <p>The application proposes 1,000 patient-level bootstrap replicates for 95% confidence intervals and ranking stability, resampling six test patients while keeping each patient’s keyframes together. For workflow and joint scores, draws that omit any of the seven reference phases are rejected and the rejection proportion is reported. It also proposes exact paired permutation tests comparing each top-ranked method with other eligible methods; these are exploratory at a nominal 0.05 level. Paired differences between joint- and single-task scores will also be reported with 95% confidence intervals.</p>
+            </details>
+            <details>
+              <summary>How were the annotations produced and checked?</summary>
+              <p>The application describes an 11-person annotation team: three upper-GI surgeons, two medical students, and six engineers with biomedical-engineering backgrounds. The senior surgeon had over 15 years’ experience; the two associate consultants had five years each. Surgeons supplied boxes on about 5% of selected keyframes to guide mask generation/propagation with SAM 2 Large; annotators refined masks frame by frame, surgeons reviewed samples, and the senior surgeon resolved ambiguities. One associate consultant labeled phase boundaries and another reviewed them. In a separate 200-frame study, inter-annotator macro-Dice was 94.1%; repeat annotation by one annotator after a month was 95.7%.</p>
+            </details>
+            <details>
+              <summary>Who can participate, and are awards planned?</summary>
+              <p>Members of organizer institutes may participate but are not eligible for awards and will not appear on the leaderboard. The application proposes awards for the top three teams in each track by default; the final number depends on sponsorship and participant numbers. Sponsorship is not yet determined.</p>
+            </details>
+            <details>
+              <summary>How will results and participant papers be handled?</summary>
+              <p>Results are planned to be presented first at the Endoscopic Vision Challenge workshop at MICCAI 2027, then shared with participating teams and reported in a joint journal article summarizing the top 3–5 methods per task. Team members who meet authorship criteria may co-author the shared paper. Participants may publish their own results after the shared publication. Only methods submitted and confirmed before the challenge deadline are eligible for the joint article.</p>
+            </details>
+            <details>
+              <summary>Who organizes GastroVis?</summary>
+              <p>The application lists organizers from CUHK’s Department of Surgery: Zheng Li, Shannon Melissa Chan, Qixiang Ma, Yuxuan Zhang, Siew Fung Hau, and Sandy Lai Ying Leung; and Department of Computer Science and Engineering: Pheng-Ann Heng, Qi Dou, Litao Zhao, Yiyi Zhang, and Yu Zhu. Shannon Melissa Chan (senior upper-GI surgeon, over 15 years’ experience) coordinated and curated the dataset. Siew Fung Hau and Sandy Lai Ying Leung (associate consultants, five years’ experience each) selected video segments, guided anatomical annotation, labeled workflow phases, and wrote clip descriptions. Zheng Li and Qixiang Ma are the listed contact persons.</p>
+            </details>
+            <details>
+              <summary>What code will be released?</summary>
+              <p>The application plans to publish organizer evaluation code and container build files on GitHub. Participating teams are required to make their algorithm-container-generating code public through a GitHub repository maintained by the organizers; links are not yet provided.</p>
             </details>
             <details>
               <summary>Can I access GastroVis challenge data now?</summary>
-              <p>This overview does not provide data access. The application reports ethics approval for academic research, the challenge application, and public release (CUHK–NTEC CREC 2026.313), and specifies CC BY-NC-SA data-use terms. Access and hosting instructions still need confirmation.</p>
+              <p>This overview does not provide data access. The application reports ethics approval on 19 May 2026 for academic research, the challenge application, and public release (CUHK–NTEC CREC 2026.313), and specifies a CC BY-NC-SA data-use agreement. <a href="https://www.crec.cuhk.edu.hk/approved-study-database/?dbr=2026.313" target="_blank" rel="noreferrer">View the ethics registry entry</a>. Data hosting, participant access, and release instructions are still pending.</p>
             </details>
             <details>
               <summary>Are the dataset counts and evaluation rules final?</summary>
-              <p>No. Counts differ across source materials, and the final task protocol, splits, metrics, and ranking are still to be decided.</p>
+              <p>The application specifies working figures of 28 patients, about 8,000 annotated keyframes, 27 foreground classes plus background, and an 18/4/6 patient-level split. It also details proposed metrics, ranking, and submission rules. Official acceptance, patient assignments, the release-ready manifest, and operational instructions remain pending; these application details should not yet be treated as final participant rules.</p>
             </details>
           </div>
         </div>
