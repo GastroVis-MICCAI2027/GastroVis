@@ -116,7 +116,7 @@
           <div class="summary-stats">
             <div class="summary-stat">
               <span class="summary-value">28</span>
-              <span class="summary-label">cases<small>proposal & manuscript</small></span>
+              <span class="summary-label">patients<small>current application</small></span>
             </div>
             <div class="summary-stat">
               <span class="summary-value">28</span>
@@ -136,10 +136,10 @@
             </div>
           </div>
           <p class="summary-note">
-            Counts vary across materials: 28 or 29 cases; 7,719 or 8,180 annotated frames;
-            the current class map has 27 foreground labels plus background (an earlier
-            slide says 25). The manuscript reports 22.8 hours focused on Station 8a within
-            173.5 hours of source video.
+            The current application specifies 28 patients, about 8,000 annotated keyframes,
+            and 27 foreground labels plus background. It proposes an 18/4/6 patient-level
+            train/validation/test split. The dataset covers 22.8 hours of Station 8a footage
+            within 173.5 hours of source video; figures remain subject to the final manifest.
           </p>
         </div>
       </section>
@@ -152,7 +152,7 @@
           </div>
           <div>
             <h2 id="tracks-title">Proposed tracks</h2>
-            <p>Teams may enter one or more tracks: A predicts masks, B recognizes phases, and C combines both. All are proposed to use video input.</p>
+            <p>Teams may enter one or more tracks: A predicts masks, B recognizes phases, and C combines both. All use the same proposed time-ordered RGB keyframes.</p>
           </div>
         </div>
         <div class="track-grid">
@@ -160,11 +160,11 @@
             <div class="track-top"><span class="track-letter">A</span><span class="track-type">Spatial</span></div>
             <div class="track-main">
               <h3>Semantic segmentation</h3>
-              <p>Identify fine-grained anatomy and instruments in designated keyframes.</p>
+              <p>Identify fine-grained anatomy and instruments in each supplied keyframe.</p>
             </div>
             <div class="track-spec">
-              <span>Input</span><strong>Video</strong>
-              <span>Prediction</span><strong>Pixel-level semantic masks</strong>
+              <span>Input</span><strong>RGB keyframe sequence</strong>
+              <span>Prediction</span><strong>Per-keyframe semantic masks</strong>
             </div>
             <div class="track-preview">
               <div class="track-visual track-visual-a" aria-hidden="true">
@@ -179,11 +179,11 @@
             <div class="track-top"><span class="track-letter">B</span><span class="track-type">Temporal</span></div>
             <div class="track-main">
               <h3>Workflow recognition</h3>
-              <p>Recognize the sequence of seven phases throughout the Station 8a procedure.</p>
+              <p>Assign one of seven workflow phases to each keyframe in the Station 8a procedure.</p>
             </div>
             <div class="track-spec">
-              <span>Input</span><strong>Video</strong>
-              <span>Prediction</span><strong>Phase intervals or sequence</strong>
+              <span>Input</span><strong>RGB keyframe sequence</strong>
+              <span>Prediction</span><strong>Per-keyframe phase labels</strong>
             </div>
             <div class="track-preview">
               <div class="phase-strip" aria-label="Seven proposed workflow phases">
@@ -217,8 +217,8 @@
               <p>Predict semantic masks and the phase sequence in one integrated evaluation.</p>
             </div>
             <div class="track-spec">
-              <span>Input</span><strong>Video</strong>
-              <span>Prediction</span><strong>Masks + phase sequence</strong>
+              <span>Input</span><strong>RGB keyframe sequence</strong>
+              <span>Prediction</span><strong>Masks + phase labels</strong>
             </div>
             <div class="track-preview">
               <div class="joint-visual" aria-hidden="true">
@@ -228,7 +228,7 @@
                 <span class="joint-equals">+</span>
                 <span class="joint-output">JOINT</span>
               </div>
-              <p class="phase-caption">A joint score is suggested in the proposal; its formula is not final.</p>
+              <p class="phase-caption">The application proposes equal weighting of the segmentation and workflow scores; confirmation is pending.</p>
             </div>
           </article>
         </div>
@@ -265,9 +265,9 @@
               context for sampled clips.
             </p>
             <p class="data-caveat">
-              Counts differ across the proposal, manuscript, and dataset progress
-              slides. A release-ready manifest, access conditions, and final split
-              have not yet been confirmed.
+              The current application proposes 28 patients split into 18 training, 4
+              validation, and 6 final-test cases. Patient assignments, a release-ready
+              manifest, and access conditions have not yet been confirmed.
             </p>
             <a class="text-link text-link-dark" href="#participate">Data access details are forthcoming <span aria-hidden="true">↘</span></a>
           </div>
@@ -306,30 +306,31 @@
             <h2 id="evaluation-title">Designed for a fair comparison.</h2>
           </div>
           <p>
-            The challenge will publish exact inputs, outputs, metrics, and test
-            conditions before submissions open. Those details are still being defined.
+            The application now specifies a proposed input and scoring protocol. The
+            official task rules, implementation details, and test conditions still
+            require confirmation before submissions open.
           </p>
         </div>
         <div class="evaluation-grid">
           <article class="evaluation-item">
             <span class="evaluation-symbol" aria-hidden="true">◫</span>
             <h3>Task metrics</h3>
-            <p>Segmentation and workflow metrics, plus any combined ranking formula, remain to be finalized.</p>
+            <p>The application proposes equal weighting of Dice and boundary accuracy for segmentation, macro-F1 and segmental Edit for workflow, and the two task scores for the joint track. Final scoring rules await confirmation.</p>
           </article>
           <article class="evaluation-item">
             <span class="evaluation-symbol" aria-hidden="true">⌁</span>
             <h3>Data splits</h3>
-            <p>The benchmark’s case-level cross-validation is not the same as the proposed hidden test split.</p>
+            <p>The proposed patient-level split is 18 training, 4 validation, and 6 final-test cases. The benchmark cross-validation is separate; validation and test patients do not overlap.</p>
           </article>
           <article class="evaluation-item">
             <span class="evaluation-symbol" aria-hidden="true">◎</span>
             <h3>Reproducibility</h3>
-            <p>Submission format, inference contract, external-data rules, and limits are not yet established.</p>
+            <p>Docker submissions through Grand Challenge are proposed, with up to 10 valid pre-evaluation and 3 final submissions per track. The final inference contract and platform setup await confirmation.</p>
           </article>
         </div>
         <div class="benchmark-note">
           <span class="benchmark-marker" aria-hidden="true"></span>
-          <p><strong>Benchmark context, not challenge results.</strong> The draft manuscript reports SegFormer at 60.3% mDice, SAM3 with box prompts at 90.6% mDice, and Video Mamba at 69.7% framewise accuracy. These figures use draft benchmark protocols and should not be read as final challenge baselines.</p>
+          <p><strong>Benchmark context, not challenge results.</strong> The application reports baseline experiments using five-fold patient-level cross-validation across 28 cases, with four folds for training and one for model selection/reporting. These results are separate from the proposed six-patient hidden-test evaluation. Some segmentation baselines use boxes derived from reference annotations; challenge submissions may not use manually supplied prompts.</p>
         </div>
       </section>
 
@@ -361,14 +362,14 @@
                   <time datetime="2027-06-01">01 Jun 2027</time>
                   <span>
                     Pre-evaluation opens
-                    <small>Up to 10 submissions on a hidden subset (~25% of the test set) for pipeline checks and initial feedback.</small>
+                    <small>Up to 10 valid submissions per track, each evaluated on four hidden validation cases for pipeline checks and initial feedback.</small>
                   </span>
                 </li>
                 <li class="timeline-stage">
                   <time datetime="2027-08-01">01 Aug 2027</time>
                   <span>
                     Final testing opens
-                    <small>Up to 3 submissions on the full hidden test set, including pre-evaluation cases; the highest score counts.</small>
+                    <small>Up to 3 valid submissions per track, each evaluated on six hidden test cases. These patients are separate from validation; the highest score counts.</small>
                   </span>
                 </li>
                 <li>
@@ -380,15 +381,15 @@
                   <span>Results announced; joint paper to follow</span>
                 </li>
               </ol>
-              <p class="timeline-note">Dates and submission limits are proposed in the application and remain subject to confirmation. Test data stay hidden during both phases.</p>
+              <p class="timeline-note">The application proposes 18/4/6 distinct patient splits. Registration pauses from 16 Aug until EndoVis under its open-call plan; only submissions confirmed by 31 Aug count toward the joint paper. Dates and rules remain provisional; validation and test data stay hidden.</p>
             </div>
             <div class="participant-guide">
               <h3>What is still to come</h3>
               <ul>
                 <li><span>01</span> Official challenge acceptance and requirements</li>
                 <li><span>02</span> Registration, eligibility, and team agreements</li>
-                <li><span>03</span> Data-use terms and access instructions</li>
-                <li><span>04</span> Docker submission setup (Synapse proposed), evaluation, and leaderboard details</li>
+                <li><span>03</span> Proposed CC BY-NC-SA data-use terms and access instructions</li>
+                <li><span>04</span> Docker submission setup (Grand Challenge proposed), evaluation, and leaderboard details</li>
               </ul>
               <p>When confirmed, the approved challenge platform will be the source of truth for operational instructions.</p>
             </div>
@@ -449,15 +450,15 @@
             </details>
             <details>
               <summary>Where will teams register and submit?</summary>
-              <p>The application proposes Docker-container submissions via Synapse, accompanied by a short methodology report. Final platform setup and registration instructions are not yet confirmed.</p>
+              <p>The application proposes Docker-container submissions through Grand Challenge, accompanied by a short methodology report. Final platform setup and registration instructions are not yet confirmed.</p>
             </details>
             <details>
               <summary>What training data may teams use?</summary>
-              <p>The application proposes allowing challenge-provided and publicly available data, including open pretrained networks. Private/non-public data, additional private annotations, and models pretrained on them would not be permitted; teams would disclose pretraining data and usage. Final policy is pending confirmation.</p>
+              <p>The application proposes allowing challenge-provided and publicly available data, including open pretrained networks, if they are public by challenge launch. Private/non-public data, additional private annotations, and models pretrained on them would not be permitted. Teams would disclose pretraining datasets and how they were used. Training-data curation is allowed, but evaluation must run automatically without manually supplied prompts; a pipeline may generate prompts from the input. Final policy is pending confirmation.</p>
             </details>
             <details>
               <summary>Can I access GastroVis challenge data now?</summary>
-              <p>This overview does not provide data access. Release permissions, data-use terms, and hosting conditions must be confirmed before access details are published.</p>
+              <p>This overview does not provide data access. The application reports ethics approval for academic research, the challenge application, and public release (CUHK–NTEC CREC 2026.313), and specifies CC BY-NC-SA data-use terms. Access and hosting instructions still need confirmation.</p>
             </details>
             <details>
               <summary>Are the dataset counts and evaluation rules final?</summary>
